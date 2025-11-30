@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Recruiter Dashboard | Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background-color: #0b0c10;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .nav-link {
+            color: #00aaff;
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover {
+            color: #33bbff;
+        }
+
+        nav {
+            position: relative;
+            z-index: 1000;
+        }
+
+        .card {
+            background-color: #1a1c1f;
+            border-radius: 1rem;
+            box-shadow: 0 0 20px rgba(0, 170, 255, 0.1);
+        }
+
+        .table-header {
+            background-color: #00aaff;
+            color: white;
+            font-weight: bold;
+        }
+
+        .table-row {
+            background-color: #101214;
+            border-bottom: 1px solid #1e2329;
+        }
+
+        .table-row:hover {
+            background-color: #161a1d;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 500;
+        }
+
+        .modal.active { display: flex; }
+        /* Force dark inputs in modal for visibility */
+        .modal input,
+        .modal textarea {
+            background: #1b1b1c !important;
+            color: var(--text-light) !important;
+            border: 1px solid #2a2a2c;
+            border-radius: 8px;
+        }
+        .modal input::placeholder,
+        .modal textarea::placeholder { color: var(--text-muted); }
+        .modal input:focus,
+        .modal textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 6px rgba(0,191,255,0.4);
+        }
+        /* Outer container/card for Post Job modal */
+        .modal-card {
+            width: 640px;
+            max-width: 95%;
+            padding: 24px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ✅ NAVBAR -->
+    <nav class="bg-[#0b0c10] py-4 px-10 flex justify-between border-b border-gray-800 z-50 relative">
+        <div class="flex space-x-8">
+            <a href="recruiter-dashboard.html" class="nav-link">Dashboard</a>
+            <a href="recruiter-applications.html" class="nav-link">Applications</a>
+            <a href="recruiter-analytics.html" class="nav-link">Analytics</a>
+        </div>
+        <a href="#" onclick="logout()" class="nav-link">Logout</a>
+    </nav>
+
+    <!-- ✅ DASHBOARD BODY -->
+    <div class="p-10">
+        <div class="card p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-2xl font-bold text-blue-400">Your Job Postings</h1>
+                <button onclick="openModal()" class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold">+ Post New Job</button>
+            </div>
+
+            <!-- ✅ JOB LISTINGS TABLE -->
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="table-header">
+                        <th class="py-3 px-4">Job Title</th>
+                        <th class="py-3 px-4">Company</th>
+                        <th class="py-3 px-4">Location</th>
+                        <th class="py-3 px-4">Salary</th>
+                        <th class="py-3 px-4">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="jobsTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ✅ MODAL -->
+    <div id="jobModal" class="modal">
+        <div class="card modal-card">
+            <h2 class="text-xl font-semibold mb-4">Post a New Job</h2>
+            <form id="postJobForm" class="space-y-4">
+                <input id="jobTitle" type="text" placeholder="Job Title" class="w-full p-2 rounded border border-gray-700" required>
+                <input id="company" type="text" placeholder="Company" class="w-full p-2 rounded border border-gray-700" required>
+                <input id="location" type="text" placeholder="Location" class="w-full p-2 rounded border border-gray-700" required>
+                <input id="salary" type="number" placeholder="Salary" class="w-full p-2 rounded border border-gray-700" required>
+                <textarea id="description" placeholder="Job Description" class="w-full p-2 rounded border border-gray-700" rows="4"></textarea>
+                <div class="flex justify-end space-x-4">
+                    <button type="button" onclick="closeModal()" class="px-4 py-2 bg-gray-600 text-white rounded">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Post Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080';
+
+        // Modal controls
+        function openModal() { document.getElementById('jobModal').classList.add('active'); }
+        function closeModal() { document.getElementById('jobModal').classList.remove('active'); }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = JSON.parse(localStorage.getItem('user') || 'null');
+            if (!user || (user.role || '').toLowerCase() !== 'recruiter') {
+                alert('Please log in as a recruiter');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Load jobs for this recruiter
+            try {
+                const res = await fetch(`${API_BASE}/jobs/recruiter/${user.id}`);
+                const jobs = await res.json();
+                const tbody = document.getElementById('jobsTableBody');
+                tbody.innerHTML = '';
+                jobs.forEach(job => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'table-row';
+                    tr.innerHTML = `
+                        <td class="py-3 px-4">${job.jobTitle}</td>
+                        <td class="py-3 px-4">${job.company || ''}</td>
+                        <td class="py-3 px-4">${job.location || ''}</td>
+                        <td class="py-3 px-4">${job.salary ?? ''}</td>
+                        <td class="py-3 px-4">${job.status || 'Open'}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (e) {
+                console.error('Failed to load jobs', e);
+            }
+
+            // Handle post job
+            const form = document.getElementById('postJobForm');
+            form.addEventListener('submit', async (ev) => {
+                ev.preventDefault();
+                const payload = {
+                    jobTitle: document.getElementById('jobTitle').value,
+                    company: document.getElementById('company').value,
+                    location: document.getElementById('location').value,
+                    salary: Number(document.getElementById('salary').value) || 0,
+                    description: document.getElementById('description').value,
+                    recruiterId: user.id
+                };
+                try {
+                    const res = await fetch(`${API_BASE}/jobs`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        alert('Job posted successfully!');
+                        closeModal();
+                        form.reset();
+                        try { localStorage.setItem('analyticsRefresh', String(Date.now())); } catch {}
+                    } else {
+                        const text = await res.text();
+                        alert(text || 'Failed to post job.');
+                    }
+                } catch (err) {
+                    alert('Network error posting job. Is backend running?');
+                }
+            });
+        });
+    </script>
+    <script src="js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register | Internship & Job Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 🌐 Navigation -->
+  <nav>
+    <h1>Internship & Job Portal</h1>
+    <div class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <a href="login.html">🔐 Login</a>
+    </div>
+  </nav>
+
+  <!-- 🧾 Registration Form -->
+  <div class="container form-container">
+    <h2>Create Your Account 📝</h2>
+    <form id="registerForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" name="phone" placeholder="Enter phone number">
+
+      <label for="role">Role</label>
+      <select id="role" name="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="student">Student</option>
+        <option value="recruiter">Recruiter</option>
+      </select>
+
+      <button type="submit" class="btn">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="login.html">Login here</a></p>
+    <p id="registerMessage"></p>
+  </div>
+
+  <footer>
+    <p>© 2025 Internship & Job Portal | <a href="index.html">Home</a></p>
+  </footer>
+
+  <!-- 💻 Script -->
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruiter Applications</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    body {
+      background-color: #0b0c10;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-link {
+      color: #00aaff;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .nav-link:hover {
+      color: #33bbff;
+    }
+    /* Modal styles */
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 900; }
+    .modal.active { display: flex; }
+    .modal-card { width: 640px; max-width: 95%; padding: 24px; border-radius: 12px; background: var(--bg-card); border: 1px solid var(--border); box-shadow: 0 8px 22px rgba(0,0,0,0.35); }
+    .modal-body { max-height: 320px; overflow: auto; white-space: pre-wrap; color: var(--text-light); }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+  <!-- 🔹 NAVBAR -->
+  <nav class="bg-[#0b0c10] border-b border-gray-800 py-4 shadow-lg flex justify-between px-10 items-center">
+    <div class="flex space-x-8">
+      <a href="recruiter-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="recruiter-applications.html" class="nav-link">Applications</a>
+      <a href="recruiter-analytics.html" class="nav-link">Analytics</a>
+    </div>
+    <a href="#" onclick="logout()" class="nav-link">Logout</a>
+  </nav>
+
+  <!-- 🔹 CONTENT -->
+  <main class="flex-1 p-10">
+    <div class="card p-6">
+      <h2 class="text-2xl font-bold text-blue-400 mb-4">Applications</h2>
+      <p class="section-subtitle mb-6">Review student applications with their qualifications and decide to accept or reject.</p>
+
+      <table class="table w-full">
+        <thead>
+          <tr>
+            <th>Job Title</th>
+            <th>Student</th>
+            <th>Qualifications</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appsBody"></tbody>
+      </table>
+      <div class="mt-4 flex gap-3">
+        <button id="clearAllBtn" class="btn">Clear All Applications</button>
+        <button id="clearMineBtn" class="btn">Clear My Applications</button>
+      </div>
+      <div id="appsEmpty" class="text-gray-400 mt-4 hidden">No applications yet.</div>
+    </div>
+
+    <!-- Qualifications Modal -->
+    <div id="qualModal" class="modal">
+      <div class="card modal-card">
+        <h3 class="text-xl font-semibold text-blue-400 mb-3">Qualifications</h3>
+        <div id="qualContent" class="modal-body"></div>
+        <div class="mt-6 flex justify-end">
+          <button class="btn" onclick="closeQualModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/theme.js"></script>
+  <script>
+    const API_BASE = 'http://localhost:8080';
+    const user = (() => { try { return JSON.parse(localStorage.getItem('user')); } catch { return null; } })();
+    if (!user || String((user.role||'')).toLowerCase() !== 'recruiter') {
+      window.location.href = 'login.html';
+    }
+
+    const appsBody = document.getElementById('appsBody');
+    const appsEmpty = document.getElementById('appsEmpty');
+
+    // Modal handlers
+    function openQualModal(text) {
+      const modal = document.getElementById('qualModal');
+      const content = document.getElementById('qualContent');
+      content.textContent = text || 'No qualifications provided.';
+      modal.classList.add('active');
+    }
+    function closeQualModal() {
+      document.getElementById('qualModal').classList.remove('active');
+    }
+
+    async function loadApplications() {
+      appsBody.innerHTML = '';
+      appsEmpty.classList.add('hidden');
+      try {
+        // Fetch applications and recruiter jobs in parallel
+        const [appsRes, jobsRes] = await Promise.all([
+          fetch(`${API_BASE}/applications/recruiter/${user.id}`),
+          fetch(`${API_BASE}/jobs/recruiter/${user.id}`)
+        ]);
+        const apps = await appsRes.json();
+        const jobs = await jobsRes.json().catch(() => []);
+
+        // Map jobId -> jobTitle for quick lookup
+        const jobTitleById = new Map();
+        if (Array.isArray(jobs)) {
+          jobs.forEach(j => {
+            const key = String(j.id ?? j.jobId ?? '');
+            if (key) jobTitleById.set(key, j.jobTitle || '');
+          });
+        }
+
+        const filtered = Array.isArray(apps)
+          ? apps.filter(app => String(app.studentName || '').toLowerCase() !== 'john doe' && String(app.studentId || '') !== '1')
+          : [];
+        if (filtered.length === 0) {
+          appsEmpty.classList.remove('hidden');
+          return;
+        }
+        filtered.forEach(app => {
+          const tr = document.createElement('tr');
+          const title = jobTitleById.get(String(app.jobId || '')) || 'N/A';
+          tr.innerHTML = `
+            <td>${title}</td>
+            <td>${app.studentName || 'Student'} (ID: ${app.studentId || ''})</td>
+            <td>
+              <button class="btn view-qual-btn">View Qualifications</button>
+            </td>
+            <td>${app.status || 'Pending'}</td>
+            <td>
+              <div class="flex gap-2 items-center">
+                <button class="btn" onclick="updateStatus(${app.id}, 'Accepted')">Accept</button>
+                <button class="btn" onclick="updateStatus(${app.id}, 'Rejected')">Reject</button>
+              </div>
+            </td>
+          `;
+          const viewBtn = tr.querySelector('.view-qual-btn');
+          viewBtn.addEventListener('click', () => openQualModal(app.studentDescription || 'No qualifications provided.'));
+          appsBody.appendChild(tr);
+        });
+      } catch (e) {
+        appsEmpty.textContent = 'Could not load applications. Please retry.';
+        appsEmpty.classList.remove('hidden');
+      }
+    }
+
+    async function updateStatus(id, status) {
+      try {
+        const res = await fetch(`${API_BASE}/applications/status/${id}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status })
+        });
+        if (res.ok) {
+          await loadApplications();
+          try { localStorage.setItem('analyticsRefresh', String(Date.now())); } catch {}
+        } else {
+          alert('Failed to update status');
+        }
+      } catch (e) {
+        alert('Network error updating status');
+      }
+    }
+
+    // Clear All Applications
+    document.getElementById('clearAllBtn').addEventListener('click', async () => {
+      if (!confirm('Delete ALL applications? This cannot be undone.')) return;
+      try {
+        const res = await fetch(`${API_BASE}/applications`, { method: 'DELETE' });
+        if (res.ok) {
+          await loadApplications();
+          alert('All applications cleared');
+        } else {
+          alert('Failed to clear applications');
+        }
+      } catch (e) {
+        alert('Network error clearing applications');
+      }
+    });
+
+    // Clear My Applications (current recruiter)
+    document.getElementById('clearMineBtn').addEventListener('click', async () => {
+      if (!confirm('Delete YOUR applications? This cannot be undone.')) return;
+      try {
+        const res = await fetch(`${API_BASE}/applications/recruiter/${user.id}`, { method: 'DELETE' });
+        if (res.ok) {
+          await loadApplications();
+          alert('Your applications cleared');
+        } else {
+          alert('Failed to clear your applications');
+        }
+      } catch (e) {
+        alert('Network error clearing your applications');
+      }
+    });
+
+    loadApplications();
+  </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard | Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- ✅ NAVBAR -->
+    <nav class="nav-bar">
+        <div class="flex space-x-8">
+            <a href="student-dashboard.html" class="nav-link">Dashboard</a>
+        </div>
+        <a href="#" onclick="logout()" class="nav-link">Logout</a>
+    </nav>
+
+    <!-- ✅ Centered card and table layout -->
+    <div class="jobs-wrapper">
+        <div class="card jobs-card p-6">
+            <h1 class="text-2xl font-bold text-blue-400 mb-2">Explore Available Jobs 🚀</h1>
+            <p class="section-subtitle mb-6">Find internships and full-time roles posted by recruiters. Apply to start your career journey.</p>
+
+            <table class="table w-full">
+                <thead>
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="jobsBody"></tbody>
+            </table>
+
+            <div id="jobsEmpty" class="text-gray-400 mt-4 hidden">No open jobs found.</div>
+        </div>
+    </div>
+
+    <!-- ✅ APPLY MODAL -->
+    <div id="applyModal" class="modal-overlay" aria-modal="true" role="dialog" aria-labelledby="applyJobTitle">
+        <div class="card modal-card">
+            <h2 id="applyJobTitle" class="modal-title">Apply</h2>
+            <p id="applyCompany" class="section-subtitle"></p>
+
+            <label for="studentDescription">Your qualifications / why you're a fit</label>
+            <textarea id="studentDescription" class="textarea" style="width:100%;height:120px" placeholder="Briefly describe your relevant skills, projects, and experience"></textarea>
+
+            <div class="modal-actions">
+                <button id="applyCancel" class="btn">Cancel</button>
+                <button id="applySubmit" class="btn btn-apply">Submit Application</button>
+            </div>
+            <div id="applyMessage" class="section-subtitle"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080';
+        const user = (() => { try { return JSON.parse(localStorage.getItem('user')); } catch { return null; } })();
+
+        // Guard: ensure student is logged in
+        if (!user || String((user.role||'')).toLowerCase() !== 'student') {
+            window.location.href = 'login.html';
+        }
+
+        const jobsBody = document.getElementById('jobsBody');
+        const jobsEmpty = document.getElementById('jobsEmpty');
+
+        // Modal elements
+        const applyModal = document.getElementById('applyModal');
+        const applyJobTitle = document.getElementById('applyJobTitle');
+        const applyCompany = document.getElementById('applyCompany');
+        const studentDescriptionEl = document.getElementById('studentDescription');
+        const applyCancelBtn = document.getElementById('applyCancel');
+        const applySubmitBtn = document.getElementById('applySubmit');
+        const applyMessage = document.getElementById('applyMessage');
+
+        let selectedJob = null;
+
+        // Track application statuses per job and rows by job
+        let appliedStatusByJob = {};
+        const rowByJobId = new Map();
+        function statusBadge(status) {
+            const s = String(status || 'Applied');
+            const color = s === 'Accepted' ? 'bg-green-600' : s === 'Rejected' ? 'bg-red-600' : 'bg-blue-600';
+            return `<span class="px-2 py-1 rounded ${color} text-white text-sm">Status: ${s}</span>`;
+        }
+
+        function openModal(job) {
+            selectedJob = job;
+            applyJobTitle.textContent = `Apply: ${job.jobTitle || job.title || ''}`;
+            applyCompany.textContent = job.company ? `Company: ${job.company}` : '';
+            studentDescriptionEl.value = '';
+            applyMessage.textContent = '';
+            applyMessage.className = 'section-subtitle';
+            applyModal.classList.add('show');
+        }
+
+        function closeModal() {
+            selectedJob = null;
+            applyModal.classList.remove('show');
+        }
+
+        applyCancelBtn.addEventListener('click', closeModal);
+
+        applySubmitBtn.addEventListener('click', async () => {
+            if (!selectedJob) return;
+            const desc = studentDescriptionEl.value.trim();
+            applySubmitBtn.disabled = true;
+            applySubmitBtn.textContent = 'Submitting...';
+            applyMessage.textContent = '';
+
+            // Guards for missing IDs
+            if (!user || !user.id) {
+                applyMessage.textContent = 'You are not logged in. Please login again.';
+                applyMessage.className = 'section-subtitle text-error';
+                applySubmitBtn.disabled = false;
+                applySubmitBtn.textContent = 'Submit Application';
+                return;
+            }
+            if (!selectedJob.id) {
+                applyMessage.textContent = 'Invalid job selection. Please refresh and retry.';
+                applyMessage.className = 'section-subtitle text-error';
+                applySubmitBtn.disabled = false;
+                applySubmitBtn.textContent = 'Submit Application';
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_BASE}/applications/apply`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        jobId: selectedJob.id,
+                        studentId: user.id,
+                        studentName: user.name || user.fullName || user.email || 'Student',
+                        studentDescription: desc
+                    })
+                });
+
+                let data = {}; let dataText = '';
+                try { data = await res.json(); } catch (_) { try { dataText = await res.text(); } catch (_) {} }
+
+                if (res.ok && data && data.success) {
+                    applyMessage.textContent = '✅ Application submitted successfully.';
+                    applyMessage.className = 'section-subtitle text-success';
+                    const status = (data.application && data.application.status) || 'Pending';
+                    appliedStatusByJob[selectedJob.id] = status;
+                    const row = rowByJobId.get(selectedJob.id);
+                    if (row) {
+                        const actionTd = row.querySelector('td:last-child');
+                        if (actionTd) actionTd.innerHTML = statusBadge(status);
+                    }
+                    try { localStorage.setItem('applicationsRefresh', String(Date.now())); } catch {}
+                    setTimeout(closeModal, 600);
+                } else if (res.status === 409) {
+                    // Already applied — reflect status and close
+                    applyMessage.textContent = 'You have already applied to this job.';
+                    applyMessage.className = 'section-subtitle text-success';
+                    appliedStatusByJob[selectedJob.id] = 'Pending';
+                    const row = rowByJobId.get(selectedJob.id);
+                    if (row) {
+                        const actionTd = row.querySelector('td:last-child');
+                        if (actionTd) actionTd.innerHTML = statusBadge('Pending');
+                    }
+                    setTimeout(closeModal, 600);
+                } else {
+                    const message = (data && data.message) || dataText || 'Failed to submit application.';
+                    applyMessage.textContent = message;
+                    applyMessage.className = 'section-subtitle text-error';
+                }
+            } catch (err) {
+                applyMessage.textContent = 'Failed to submit application.';
+                applyMessage.className = 'section-subtitle text-error';
+            } finally {
+                applySubmitBtn.disabled = false;
+                applySubmitBtn.textContent = 'Submit Application';
+            }
+        });
+
+        async function loadJobsAndApplications() {
+            jobsBody.innerHTML = '';
+            try {
+                // Load existing applications for this student
+                appliedStatusByJob = {};
+                try {
+                    const appsRes = await fetch(`${API_BASE}/applications/student/${user.id}`, { headers: { Accept: 'application/json' } });
+                    const apps = await appsRes.json();
+                    if (Array.isArray(apps)) {
+                        apps.forEach(a => { appliedStatusByJob[a.jobId] = a.status || 'Pending'; });
+                    }
+                } catch (e) { /* non-blocking */ }
+
+                // Load open jobs
+                const resp = await fetch(`${API_BASE}/jobs`, { headers: { Accept: 'application/json' } });
+                const text = await resp.text();
+                let jobs = []; try { jobs = JSON.parse(text); } catch {}
+
+                const hasTitle = (t) => String((t && (t.jobTitle || t.title)) || '').trim().length > 0;
+                const visibleJobs = Array.isArray(jobs) ? jobs.filter(j => hasTitle(j)) : [];
+
+                visibleJobs.forEach(job => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${String(job.jobTitle || job.title || '').trim()}</td>
+                        <td>${job.company || ''}</td>
+                        <td>${job.location || ''}</td>
+                        <td>${job.salary ?? ''}</td>
+                        <td>
+                            <div class="flex items-center justify-between">
+                                <span>${appliedStatusByJob[job.id] ? 'Applied' : 'Open'}</span>
+                                ${appliedStatusByJob[job.id]
+                                    ? statusBadge(appliedStatusByJob[job.id])
+                                    : `<button class=\"btn-apply\" data-job-id=\"${job.id}\">Apply</button>`}
+                            </div>
+                        </td>
+                    `;
+                    jobsBody.appendChild(tr);
+                    rowByJobId.set(job.id, tr);
+                });
+
+                if (visibleJobs.length === 0) jobsEmpty.classList.remove('hidden'); else jobsEmpty.classList.add('hidden');
+
+                // Attach click handlers for Apply buttons
+                jobsBody.querySelectorAll('button.btn-apply').forEach(btn => {
+                    const jobId = Number(btn.getAttribute('data-job-id'));
+                    const jobRow = rowByJobId.get(jobId);
+                    if (!jobRow) return;
+                    const title = jobRow.querySelector('td:first-child')?.textContent || '';
+                    const company = jobRow.querySelector('td:nth-child(2)')?.textContent || '';
+                    btn.addEventListener('click', () => openModal({ id: jobId, jobTitle: title, company }));
+                });
+            } catch (err) {
+                jobsEmpty.textContent = 'Failed to load jobs.';
+                jobsEmpty.classList.remove('hidden');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', loadJobsAndApplications);
+
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+    </script>
+    <script src="js/theme.js"></script>
+</body>
+</html>

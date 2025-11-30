@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Available Jobs | Internship & Job Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="nav-bar">
+    <div class="flex space-x-8">
+      <a href="student-dashboard.html" class="nav-link">Dashboard</a>
+    </div>
+    <a href="#" onclick="logout()" class="nav-link">Logout</a>
+  </nav>
+
+  <div class="jobs-wrapper">
+    <div class="card jobs-card p-6">
+      <h1 class="text-2xl font-bold text-blue-400 mb-2">Explore Available Jobs 🚀</h1>
+      <p class="section-subtitle mb-6">Find internships and full-time roles posted by recruiters. Apply to start your career journey.</p>
+
+      <table id="jobsTable" class="table w-full">
+        <thead>
+          <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Location</th>
+            <th>Salary</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <p id="message" class="section-subtitle"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Internship & Job Portal | <a href="index.html">Home</a></p>
+  </footer>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    const tableBody = document.querySelector("#jobsTable tbody");
+    const message = document.getElementById("message");
+
+    // 🧩 Redirect if not logged in or not a student
+    if (!user) {
+      alert("Please login first!");
+      window.location.href = "login.html";
+    } else if (user.role !== "student") {
+      alert("Only students can view this page!");
+      window.location.href = "index.html";
+    }
+
+    // ✅ Fetch all jobs from backend
+    async function loadJobs() {
+      const tbody = document.querySelector('#jobsTable tbody');
+      tbody.innerHTML = '';
+      try {
+        const resp = await fetch('http://localhost:8080/jobs', { headers: { Accept: 'application/json' } });
+        const text = await resp.text();
+        let jobs;
+        try { jobs = JSON.parse(text); } catch { jobs = []; }
+    
+        const hasTitle = (t) => String((t && (t.jobTitle || t.title)) || '').trim().length > 0;
+        const filteredJobs = Array.isArray(jobs)
+          ? jobs.filter(j => hasTitle(j))
+          : [];
+    
+        filteredJobs.forEach(job => {
+          const tr = document.createElement('tr');
+          const title = String(job.jobTitle || job.title || '').trim();
+          tr.innerHTML = `
+            <td>${title}</td>
+            <td>${job.company || ''}</td>
+            <td>${job.location || ''}</td>
+            <td>${job.salary ?? ''}</td>
+            <td><button class="btn btn-apply" onclick="applyJob(${job.id}, '${title.replace(/'/g, "\\'")}', '${(job.company || '').replace(/'/g, "\\'")}', '${(job.location || '').replace(/'/g, "\\'")}', '${job.salary ?? ''}')">Apply</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+    
+        if (filteredJobs.length === 0) {
+          const tr = document.createElement('tr');
+          tr.innerHTML = '<td colspan="5">No jobs with valid titles available.</td>';
+          tbody.appendChild(tr);
+        }
+      } catch (err) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td colspan="5">Failed to load jobs: ${err?.message || 'Unknown error'}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    // ✅ Apply for a job
+    async function applyJob(jobId, title, company, location, salary) {
+      try {
+        const data = {
+          jobId: jobId,
+          studentId: user.id,
+          // extra fields are ignored by backend; keeping harmlessly
+          jobTitle: title,
+          company: company,
+          location: location,
+          salary: salary
+        };
+
+        const res = await fetch("http://localhost:8080/applications/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        let bodyJson = null;
+        let bodyText = "";
+        try { bodyJson = await res.json(); } catch (_) { try { bodyText = await res.text(); } catch (_) {} }
+
+        if (res.ok && bodyJson && bodyJson.success) {
+          const msg = bodyJson.message || "✅ Your application has been submitted successfully!";
+          message.textContent = msg;
+          message.className = "success";
+        } else {
+          const errMsg = (bodyJson && bodyJson.message) || bodyText || "❌ Failed to apply for job.";
+          message.textContent = errMsg;
+          message.className = "error";
+        }
+      } catch (error) {
+        console.error("Error applying for job:", error);
+        message.textContent = "⚠️ Server error occurred while applying.";
+        message.className = "error";
+      }
+    }
+
+    function logout() {
+      try {
+        localStorage.removeItem("user");
+      } catch (e) {}
+      window.location.href = "login.html";
+    }
+
+    loadJobs();
+  </script>
+
+  <!-- 🌗 Theme + Profile script -->
+  <script src="js/theme.js"></script>
+</body>
+</html>

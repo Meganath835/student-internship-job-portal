@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Recruiter Analytics | Job Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #0b0c10; color: white; font-family: 'Inter', sans-serif; }
+        .nav-link { color: #00aaff; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+        .nav-link:hover { color: #33bbff; }
+        .card { background-color: #1a1c1f; border-radius: 1rem; box-shadow: 0 0 15px rgba(0, 170, 255, 0.1); }
+    </style>
+</head>
+<body>
+<nav class="bg-[#0b0c10] py-4 px-10 flex justify-between items-center border-b border-gray-800">
+    <div class="flex space-x-8">
+        <a href="recruiter-dashboard.html" class="nav-link">Dashboard</a>
+        <a href="recruiter-applications.html" class="nav-link">Applications</a>
+        <a href="recruiter-analytics.html" class="nav-link">Analytics</a>
+    </div>
+    <a href="#" onclick="logout()" class="nav-link text-red-400 hover:text-red-500">Logout</a>
+</nav>
+
+<div class="p-10">
+    <h2 class="text-3xl font-bold text-blue-400 mb-8">Recruiter Analytics</h2>
+    <div class="grid grid-cols-4 gap-6">
+        <div class="card p-6 text-center">
+            <h3 class="text-xl text-gray-300">Jobs Posted</h3>
+            <p id="jobsCount" class="text-4xl font-bold text-blue-400">--</p>
+        </div>
+        <div class="card p-6 text-center">
+            <h3 class="text-xl text-gray-300">Applications Received</h3>
+            <p id="appsCount" class="text-4xl font-bold text-blue-400">--</p>
+        </div>
+        <div class="card p-6 text-center">
+            <h3 class="text-xl text-gray-300">Accepted</h3>
+            <p id="acceptedCount" class="text-4xl font-bold text-green-400">--</p>
+        </div>
+        <div class="card p-6 text-center">
+            <h3 class="text-xl text-gray-300">Rejected</h3>
+            <p id="rejectedCount" class="text-4xl font-bold text-red-400">--</p>
+        </div>
+    </div>
+</div>
+
+<script>
+  const API_BASE = 'http://localhost:8080';
+  const user = (() => { try { return JSON.parse(localStorage.getItem('user')); } catch { return null; } })();
+  if (!user || String((user.role||'')).toLowerCase() !== 'recruiter') {
+    window.location.href = 'login.html';
+  }
+
+  const jobsEl = document.getElementById('jobsCount');
+  const appsEl = document.getElementById('appsCount');
+  const accEl = document.getElementById('acceptedCount');
+  const rejEl = document.getElementById('rejectedCount');
+
+  async function refreshAnalytics() {
+    try {
+      // Jobs posted
+      const jobsRes = await fetch(`${API_BASE}/jobs/recruiter/${user.id}`);
+      const jobs = await jobsRes.json();
+      jobsEl.textContent = Array.isArray(jobs) ? jobs.length : 0;
+    } catch (e) {
+      jobsEl.textContent = '--';
+    }
+
+    try {
+      // Applications
+      const appsRes = await fetch(`${API_BASE}/applications/recruiter/${user.id}`);
+      const apps = await appsRes.json();
+      const list = Array.isArray(apps) ? apps : [];
+      appsEl.textContent = list.length;
+      accEl.textContent = list.filter(a => String(a.status||'').toLowerCase() === 'accepted').length;
+      rejEl.textContent = list.filter(a => String(a.status||'').toLowerCase() === 'rejected').length;
+    } catch (e) {
+      appsEl.textContent = '--';
+      accEl.textContent = '--';
+      rejEl.textContent = '--';
+    }
+  }
+
+  // Initial load
+  refreshAnalytics();
+  // Refresh periodically to capture new applications
+  const intervalId = setInterval(refreshAnalytics, 15000);
+  // Refresh when other tabs/pages emit storage signals
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === 'analyticsRefresh') refreshAnalytics();
+  });
+</script>
+<script src="js/theme.js"></script>
+</body>
+</html>

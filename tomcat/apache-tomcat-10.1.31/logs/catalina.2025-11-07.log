@@ -1,0 +1,125 @@
+07-Nov-2025 08:38:25.689 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.31
+07-Nov-2025 08:38:25.697 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Oct 3 2024 19:02:38 UTC
+07-Nov-2025 08:38:25.698 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.31.0
+07-Nov-2025 08:38:25.699 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+07-Nov-2025 08:38:25.699 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+07-Nov-2025 08:38:25.699 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+07-Nov-2025 08:38:25.700 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Java\jdk-23
+07-Nov-2025 08:38:25.700 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           23.0.2+7-58
+07-Nov-2025 08:38:25.701 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+07-Nov-2025 08:38:25.702 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:38:25.702 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:38:25.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\conf\logging.properties
+07-Nov-2025 08:38:25.726 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+07-Nov-2025 08:38:25.727 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+07-Nov-2025 08:38:25.727 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+07-Nov-2025 08:38:25.727 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+07-Nov-2025 08:38:25.728 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+07-Nov-2025 08:38:25.728 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+07-Nov-2025 08:38:25.728 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+07-Nov-2025 08:38:25.729 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+07-Nov-2025 08:38:25.729 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:38:25.729 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:38:25.729 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\temp
+07-Nov-2025 08:38:26.104 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+07-Nov-2025 08:38:26.114 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+07-Nov-2025 08:38:26.578 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+07-Nov-2025 08:38:26.623 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [1259] milliseconds
+07-Nov-2025 08:38:26.704 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+07-Nov-2025 08:38:26.704 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.31]
+07-Nov-2025 08:38:26.738 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\ROOT.war]
+07-Nov-2025 08:38:27.210 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\ROOT.war] has finished in [472] ms
+07-Nov-2025 08:38:27.210 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\docs]
+07-Nov-2025 08:38:27.298 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\docs] has finished in [88] ms
+07-Nov-2025 08:38:27.298 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\examples]
+07-Nov-2025 08:38:27.871 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\examples] has finished in [573] ms
+07-Nov-2025 08:38:27.872 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\host-manager]
+07-Nov-2025 08:38:27.938 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\host-manager] has finished in [66] ms
+07-Nov-2025 08:38:27.938 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\manager]
+07-Nov-2025 08:38:28.010 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\manager] has finished in [71] ms
+07-Nov-2025 08:38:28.017 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+07-Nov-2025 08:38:28.058 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [1434] milliseconds
+07-Nov-2025 08:41:19.282 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.31
+07-Nov-2025 08:41:19.288 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Oct 3 2024 19:02:38 UTC
+07-Nov-2025 08:41:19.288 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.31.0
+07-Nov-2025 08:41:19.288 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+07-Nov-2025 08:41:19.296 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+07-Nov-2025 08:41:19.296 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+07-Nov-2025 08:41:19.296 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Java\jdk-23
+07-Nov-2025 08:41:19.296 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           23.0.2+7-58
+07-Nov-2025 08:41:19.296 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+07-Nov-2025 08:41:19.298 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:41:19.298 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:41:19.313 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\conf\logging.properties
+07-Nov-2025 08:41:19.314 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+07-Nov-2025 08:41:19.315 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+07-Nov-2025 08:41:19.315 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+07-Nov-2025 08:41:19.315 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+07-Nov-2025 08:41:19.315 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+07-Nov-2025 08:41:19.316 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+07-Nov-2025 08:41:19.316 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+07-Nov-2025 08:41:19.316 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+07-Nov-2025 08:41:19.318 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:41:19.318 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:41:19.318 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\temp
+07-Nov-2025 08:41:19.324 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+07-Nov-2025 08:41:19.333 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+07-Nov-2025 08:41:19.718 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+07-Nov-2025 08:41:19.758 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [826] milliseconds
+07-Nov-2025 08:41:19.852 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+07-Nov-2025 08:41:19.852 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.31]
+07-Nov-2025 08:41:19.881 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\ROOT.war]
+07-Nov-2025 08:41:25.491 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+07-Nov-2025 08:41:42.550 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\ROOT.war] has finished in [22,667] ms
+07-Nov-2025 08:41:42.552 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\docs]
+07-Nov-2025 08:41:42.603 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\docs] has finished in [53] ms
+07-Nov-2025 08:41:42.608 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\examples]
+07-Nov-2025 08:41:43.138 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\examples] has finished in [530] ms
+07-Nov-2025 08:41:43.140 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\host-manager]
+07-Nov-2025 08:41:43.188 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\host-manager] has finished in [50] ms
+07-Nov-2025 08:41:43.188 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\manager]
+07-Nov-2025 08:41:43.234 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\manager] has finished in [46] ms
+07-Nov-2025 08:41:43.251 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+07-Nov-2025 08:41:43.318 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [23555] milliseconds
+07-Nov-2025 08:45:35.507 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/10.1.31
+07-Nov-2025 08:45:35.522 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Oct 3 2024 19:02:38 UTC
+07-Nov-2025 08:45:35.522 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 10.1.31.0
+07-Nov-2025 08:45:35.527 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Windows 11
+07-Nov-2025 08:45:35.527 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            10.0
+07-Nov-2025 08:45:35.527 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          amd64
+07-Nov-2025 08:45:35.527 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             C:\Program Files\Java\jdk-23
+07-Nov-2025 08:45:35.527 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           23.0.2+7-58
+07-Nov-2025 08:45:35.527 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            Oracle Corporation
+07-Nov-2025 08:45:35.532 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:45:35.532 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:45:35.552 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\conf\logging.properties
+07-Nov-2025 08:45:35.557 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+07-Nov-2025 08:45:35.557 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+07-Nov-2025 08:45:35.557 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.protocol.handler.pkgs=org.apache.catalina.webresources
+07-Nov-2025 08:45:35.557 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+07-Nov-2025 08:45:35.559 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+07-Nov-2025 08:45:35.559 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+07-Nov-2025 08:45:35.560 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+07-Nov-2025 08:45:35.560 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+07-Nov-2025 08:45:35.560 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:45:35.560 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31
+07-Nov-2025 08:45:35.560 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=c:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\temp
+07-Nov-2025 08:45:35.564 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent Loaded Apache Tomcat Native library [2.0.8] using APR version [1.7.4].
+07-Nov-2025 08:45:35.568 INFO [main] org.apache.catalina.core.AprLifecycleListener.initializeSSL OpenSSL successfully initialized [OpenSSL 3.0.14 4 Jun 2024]
+07-Nov-2025 08:45:35.977 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-8080"]
+07-Nov-2025 08:45:36.007 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [898] milliseconds
+07-Nov-2025 08:45:36.098 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+07-Nov-2025 08:45:36.102 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/10.1.31]
+07-Nov-2025 08:45:36.130 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\ROOT.war]
+07-Nov-2025 08:45:41.557 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+07-Nov-2025 08:45:57.414 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\ROOT.war] has finished in [21,284] ms
+07-Nov-2025 08:45:57.417 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\docs]
+07-Nov-2025 08:45:57.502 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\docs] has finished in [85] ms
+07-Nov-2025 08:45:57.502 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\examples]
+07-Nov-2025 08:45:58.027 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\examples] has finished in [525] ms
+07-Nov-2025 08:45:58.027 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\host-manager]
+07-Nov-2025 08:45:58.097 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\host-manager] has finished in [70] ms
+07-Nov-2025 08:45:58.099 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\manager]
+07-Nov-2025 08:45:58.144 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [C:\Users\gmmeg\Desktop\Student Internship and Job Portal 4\tomcat\apache-tomcat-10.1.31\webapps\manager] has finished in [45] ms
+07-Nov-2025 08:45:58.150 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-8080"]
+07-Nov-2025 08:45:58.200 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [22191] milliseconds

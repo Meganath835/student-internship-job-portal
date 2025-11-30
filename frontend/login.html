@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Job Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <h1>Internship & Job Portal</h1>
+    <div class="nav-links">
+      <a href="index.html">🏠 Home</a>
+      <!-- Removed Register button from top-right nav -->
+    </div>
+  </nav>
+
+  <div class="form-container">
+    <h2>Login to Your Account</h2>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input type="email" name="email" id="email" placeholder="Enter your email" required />
+
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password" placeholder="Enter your password" required />
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p>Don't have an account? <a href="register.html">Register here</a></p>
+    <div id="loginMessage" style="margin-top:10px;color:red;"></div>
+  </div>
+
+  <footer>
+    <p>© 2025 Internship & Job Portal | <a href="index.html">Home</a></p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

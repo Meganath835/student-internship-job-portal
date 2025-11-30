@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post a New Job | Job Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { background-color: #0b0c10; color: #ffffff; font-family: 'Inter', sans-serif; }
+    .nav-link { color: #00aaff; font-weight: 600; text-decoration: none; transition: color 0.2s; }
+    .nav-link:hover { color: #33bbff; }
+    .card { background-color: #1a1c1f; border-radius: 1rem; box-shadow: 0 0 20px rgba(0, 170, 255, 0.1); }
+  </style>
+</head>
+<body>
+  <!-- ✅ NAVBAR: Dashboard | Applications | Analytics | Logout -->
+  <nav class="bg-[#0b0c10] py-4 px-10 flex justify-between border-b border-gray-800 z-50 relative">
+    <div class="flex space-x-8">
+      <a href="recruiter-dashboard.html" class="nav-link">Dashboard</a>
+      <a href="recruiter-applications.html" class="nav-link">Applications</a>
+      <a href="recruiter-analytics.html" class="nav-link">Analytics</a>
+    </div>
+    <a href="#" onclick="logout()" class="nav-link">Logout</a>
+  </nav>
+
+  <!-- ✅ PAGE BODY -->
+  <div class="p-10">
+    <!-- 🔹 Card: Post a New Job -->
+    <div class="card p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-2xl font-bold text-blue-400">Post a New Job</h1>
+        <button id="postJobHeaderBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-5 py-2 rounded-lg font-semibold">Post Job</button>
+      </div>
+
+      <!-- 🔹 Table-like structured form -->
+      <form id="postJobForm">
+        <table class="table w-full">
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Job Description</th>
+              <th>Location</th>
+              <th>Salary</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="py-3 px-4"><input id="title" type="text" placeholder="Job Title" class="input w-full" required></td>
+              <td class="py-3 px-4"><textarea id="description" placeholder="Job Description" class="textarea w-full" rows="3"></textarea></td>
+              <td class="py-3 px-4"><input id="location" type="text" placeholder="Location" class="input w-full" required></td>
+              <td class="py-3 px-4"><input id="salary" type="number" placeholder="Salary" class="input w-full" required></td>
+              <td class="py-3 px-4">
+                <select id="status" class="input w-full">
+                  <option value="Open">Open</option>
+                  <option value="Closed">Closed</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = 'http://localhost:8080';
+
+    // ✅ Access control: only recruiters
+    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    if (!user || (user.role || '').toLowerCase() !== 'recruiter') {
+      window.location.href = 'login.html';
+    }
+
+    // ✅ Submit form via header button
+    document.getElementById('postJobHeaderBtn').addEventListener('click', () => {
+      const form = document.getElementById('postJobForm');
+      if (form) form.requestSubmit();
+    });
+
+    // ✅ Post job handler
+    document.getElementById('postJobForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        jobTitle: document.getElementById('title').value,
+        description: document.getElementById('description').value,
+        location: document.getElementById('location').value,
+        salary: Number(document.getElementById('salary').value) || 0,
+        status: document.getElementById('status').value || 'Open',
+        recruiterId: user.id,
+        company: user.company || ''
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/jobs`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const text = await res.text();
+        if (res.ok) {
+          alert('✅ Job posted successfully!');
+          window.location.href = 'recruiter-dashboard.html';
+        } else {
+          alert(text || '❌ Failed to post job. Try again.');
+        }
+      } catch (err) {
+        alert('Network error posting job. Is backend running?');
+      }
+    });
+
+    function logout() {
+      localStorage.removeItem('user');
+      window.location.href = 'login.html';
+    }
+  </script>
+  <script src="js/theme.js"></script>
+</body>
+</html>

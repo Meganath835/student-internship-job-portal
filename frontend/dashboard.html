@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Fallback: Immediately redirect to role-specific dashboards
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        if (!user) {
+          window.location.href = 'login.html';
+          return;
+        }
+        const role = (user.role || '').toLowerCase();
+        if (role === 'recruiter') {
+          window.location.href = 'recruiter-dashboard.html';
+        } else {
+          window.location.href = 'student-dashboard.html';
+        }
+      } catch (_) {
+        window.location.href = 'login.html';
+      }
+    });
+  </script>
+  <script defer src="js/dashboard.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <!-- Removed Register from top-right nav -->
+    <a href="login.html">Login</a>
+    <a href="add_job.html">Add Job</a>
+    <a href="about.html">About</a>
+  </nav>
+  <section id="dashboardContent">
+    <!-- Dynamic student/employer dashboard loaded by JS (will redirect above) -->
+  </section>
+  <script src="js/theme.js"></script>
+</body>
+</html>

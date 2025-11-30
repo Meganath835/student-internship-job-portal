@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Post New Job | Job Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav>
+    <h1>Post New Job</h1>
+    <div><a href="recruiter-dashboard.html">Dashboard</a></div>
+  </nav>
+
+  <div class="form-container">
+    <h2>Post New Job</h2>
+    <form id="jobForm">
+      <input type="text" id="title" placeholder="Job Title" required>
+      <input type="text" id="company" placeholder="Company Name" required>
+      <input type="text" id="location" placeholder="Location" required>
+      <input type="number" id="salary" placeholder="Salary" required>
+      <textarea id="description" placeholder="Job Description" rows="4"></textarea>
+      <button type="submit">Post Job</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© 2025 Internship & Job Portal | <a href="index.html">Home</a></p>
+  </footer>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user || (user.role || '').toLowerCase() !== "recruiter") window.location.href = "login.html";
+
+    document.getElementById("jobForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const data = {
+        jobTitle: document.getElementById("title").value,
+        company: document.getElementById("company").value,
+        location: document.getElementById("location").value,
+        salary: Number(document.getElementById("salary").value) || 0,
+        description: document.getElementById("description").value,
+        recruiterId: user.id
+      };
+
+      try {
+        const res = await fetch("http://localhost:8080/jobs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          alert("✅ Job posted successfully!");
++         try { localStorage.setItem('analyticsRefresh', String(Date.now())); } catch {}
+          window.location.href = "recruiter-dashboard.html";
+        } else {
+          const text = await res.text();
+          alert(text || "❌ Failed to post job. Try again.");
+        }
+      } catch (err) {
+        alert("Network error. Make sure backend is running on port 8081.");
+      }
+    });
+  </script>
+  <script src="js/theme.js"></script>
+</body>
+</html>
+

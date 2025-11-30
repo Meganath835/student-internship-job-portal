@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Profile | Internship & Job Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 🌐 Navbar -->
+  <nav>
+    <h1>Internship & Job Portal</h1>
+    <div class="nav-links">
+      <div class="profile-menu">
+        <button class="profile-btn">👤 Profile ▾</button>
+        <div class="profile-dropdown">
+          <a href="index.html">🏠 Home</a>
+          <a href="#" id="dashboardLink">📊 Dashboard</a>
+          <a href="profile.html">👤 Profile</a>
+          <a href="#" onclick="logout()">🚪 Logout</a>
+        </div>
+      </div>
+      <button id="themeToggle" title="Toggle Theme">🌗</button>
+    </div>
+  </nav>
+
+  <!-- 🧾 Profile Section -->
+  <div class="container">
+    <h2>👤 My Profile</h2>
+    <form id="profileForm">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required disabled>
+
+      <label for="phone">Phone</label>
+      <input type="text" id="phone">
+
+      <label for="role">Role</label>
+      <input type="text" id="role" disabled>
+
+      <button type="submit" class="btn">💾 Save Changes</button>
+    </form>
+  </div>
+
+  <footer>
+    <p>© 2025 Internship & Job Portal</p>
+  </footer>
+
+  <script src="theme.js"></script>
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    const role = user?.role?.toLowerCase();
+
+    // Redirect dashboard based on role
+    const dashboardLink = document.getElementById("dashboardLink");
+    if (role === "student") {
+      dashboardLink.href = "student-dashboard.html";
+    } else if (role === "recruiter") {
+      dashboardLink.href = "recruiter-dashboard.html";
+    } else {
+      dashboardLink.href = "index.html";
+    }
+
+    // Pre-fill form
+    document.getElementById("name").value = user?.name || "";
+    document.getElementById("email").value = user?.email || "";
+    document.getElementById("phone").value = user?.phone || "";
+    document.getElementById("role").value = user?.role || "";
+
+    // Logout
+    function logout() {
+      localStorage.clear();
+      window.location.href = "login.html";
+    }
+
+    // Update profile
+    document.getElementById("profileForm").addEventListener("submit", async e => {
+      e.preventDefault();
+
+      const updatedUser = {
+        id: user.id,
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        role: user.role
+      };
+
+      let endpoint;
+      if (role === "student") endpoint = "students/update";
+      else if (role === "recruiter") endpoint = "recruiters/update";
+      else endpoint = "users/update";
+
+      try {
+        const res = await fetch(`http://localhost:8080/${endpoint}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updatedUser)
+        });
+
+        if (res.ok) {
+          alert("✅ Profile updated successfully!");
+          localStorage.setItem("user", JSON.stringify(updatedUser));
+        } else {
+          alert("⚠️ Failed to update profile.");
+        }
+      } catch (error) {
+        console.error(error);
+        alert("❌ Error updating profile.");
+      }
+    });
+  </script>
+</body>
+</html>
